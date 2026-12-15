@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Homework Helper, Not Homework Doer: A Parent’s Guide to AI</title>
+<meta name="claude:search" content="A guide website for parents about using AI chatbots ethically in their children’s education. It has an interactive green-amber-red task checker, ethical principles, six ways AI can help learning with sample prompts, advice by age, a family AI agreement checklist you can download as a PDF, and a summary of the research with links to the published studies. A separate Videos page hosts three short narrated study-tip videos: AI as a quiz partner, asking AI for hints, and spreading study out instead of cramming. Similar to a parenting resource hub or digital literacy guide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6F7F4;--ink:#17242A;--muted:#4C5D64;--card:#FFFFFF;--line:#D3DAD5;
+  --board:#1F3D36;--chalk:#F2F5EE;--pencil:#F2B93B;--blue:#2F5D8A;
+  --go:#2E7D4F;--care:#9A6212;--stop:#B23A3A;--tint:#E8EFEA;
+  --head:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --body:"Source Serif 4",Georgia,"Times New Roman",serif;
+  color-scheme:light;box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F1818;--ink:#E7EDE9;--muted:#A2B4AE;--card:#172524;--line:#2B3E3B;
+    --board:#0A1211;--tint:#1B2D2B;--blue:#7FB0DE;--go:#5FC08A;--care:#E2A94F;--stop:#EE8A8A;color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F1818;--ink:#E7EDE9;--muted:#A2B4AE;--card:#172524;--line:#2B3E3B;
+  --board:#0A1211;--tint:#1B2D2B;--blue:#7FB0DE;--go:#5FC08A;--care:#E2A94F;--stop:#EE8A8A;color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 var(--body)}
+h1,h2,h3{font-family:var(--head);line-height:1.1;margin:0 0 .5em;letter-spacing:-.01em}
+h2{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:800}
+h3{font-size:1.2rem;font-weight:700}
+p{margin:0 0 1em;max-width:68ch}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--pencil);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+nav{display:flex;gap:18px;flex-wrap:wrap;padding:14px 0;font:600 .95rem var(--head)}
+nav a{color:var(--chalk);text-decoration:none;opacity:.9}
+nav a:hover{text-decoration:underline}
+.hero{background:var(--board);color:var(--chalk);padding-bottom:56px}
+.hero-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:start;padding-top:28px}
+.hero h1{font-size:clamp(2.3rem,6vw,4.1rem);font-weight:800;margin-bottom:.4em}
+.hero h1 u{text-decoration:none;background:linear-gradient(transparent 62%,rgba(242,185,59,.55) 62%)}
+.hero p{font-size:1.1rem;opacity:.95}
+.tool{background:var(--card);color:var(--ink);border-radius:14px;padding:22px;border:2px solid var(--pencil)}
+.tool h2{font-size:1.25rem;margin-bottom:.3em}
+.tool .sub{font-size:.95rem;color:var(--muted);margin-bottom:12px}
+.tasks{display:flex;flex-direction:column;gap:8px}
+.tasks button{font:500 .98rem/1.3 var(--head);text-align:left;padding:10px 12px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.tasks button[aria-pressed="true"]{border-color:var(--ink);background:var(--tint)}
+.verdict{margin-top:14px;padding:14px;border-radius:10px;border-left:8px solid var(--line);background:var(--tint);min-height:7.5em;font-size:.98rem;line-height:1.5}
+.verdict strong{font:800 1.05rem var(--head);display:block;margin-bottom:4px}
+.verdict.go{border-color:var(--go)}.verdict.go strong{color:var(--go)}
+.verdict.care{border-color:var(--care)}.verdict.care strong{color:var(--care)}
+.verdict.stop{border-color:var(--stop)}.verdict.stop strong{color:var(--stop)}
+section{padding:64px 0}
+section.alt{background:var(--tint)}
+.lede{font-size:1.15rem;color:var(--muted)}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:10px}
+summary{cursor:pointer;padding:14px 18px;font:700 1.08rem var(--head);list-style-position:inside}
+details[open] summary{border-bottom:1px solid var(--line)}
+details .body{padding:14px 18px 6px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+.tabs button{font:600 .95rem var(--head);padding:9px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--board);color:var(--chalk);border-color:var(--board)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px;display:grid;grid-template-columns:1.2fr 1fr;gap:28px}
+.panel h3{font-size:1.5rem}
+.prompt{background:var(--bg);border-left:5px solid var(--pencil);padding:12px 14px;font-style:italic;border-radius:0 8px 8px 0;margin:0 0 12px}
+.watch{background:var(--tint);padding:12px 14px;border-radius:8px;font-size:.97rem;margin:0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:640px;background:var(--card)}
+th,td{text-align:left;vertical-align:top;padding:12px 14px;border:1px solid var(--line);font-size:.97rem;line-height:1.5}
+th{font-family:var(--head);background:var(--board);color:var(--chalk)}
+.checks{list-style:none;padding:0;margin:0 0 14px}
+.checks li{margin-bottom:8px}
+.checks label{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);padding:12px 14px;border-radius:10px;cursor:pointer}
+.checks input{width:22px;height:22px;margin-top:3px;accent-color:var(--go);flex:none}
+#count{font:700 1.1rem var(--head)}
+.ev{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.ev div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.ev b{font-family:var(--head);display:block;margin-bottom:4px}
+.ev .src{display:block;margin-top:10px;font:600 .88rem/1.4 var(--head);color:var(--muted)}
+.conf{font:600 .85rem var(--head);color:var(--muted)}
+footer{background:var(--board);color:var(--chalk);padding:32px 0;font-size:.95rem}
+footer p{max-width:80ch;opacity:.9}
+.topbar{background:var(--board);border-bottom:1px solid rgba(242,245,238,.18)}
+nav a[aria-current="page"]{text-decoration:underline;text-underline-offset:5px}
+nav a.pill{background:var(--pencil);color:#17242A;padding:4px 14px;border-radius:999px;opacity:1;margin-left:auto}
+.mhead{background:var(--board);color:var(--chalk);padding:44px 0 52px}
+.mhead h1{font-size:clamp(2.2rem,5vw,3.4rem);font-weight:800}
+.mhead p{font-size:1.1rem;opacity:.95}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:20px}
+.slot{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;max-width:360px}
+.frame{aspect-ratio:16/9;background:var(--tint);display:grid;place-items:center;border-bottom:1px dashed var(--muted);color:var(--muted);font:600 .92rem var(--head)}
+.frame.aud{aspect-ratio:auto;height:72px}
+.vid{background:#0A1211;display:grid;place-items:center;border-bottom:1px solid var(--line);padding:10px 0}
+.vid video{display:block;height:min(440px,70vh);max-width:100%;aspect-ratio:9/16;object-fit:contain;background:#0A1211;border-radius:6px}
+.slot .txt{padding:14px 16px 6px}
+.slot .txt p{font-size:.97rem;margin-bottom:.6em}
+.soon{font:700 .85rem var(--head);color:var(--care)}
+nav a.hl{border:2px solid var(--pencil);padding:2px 12px;border-radius:999px;opacity:1}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin:6px 0 14px}
+.btn{font:700 1rem var(--head);padding:11px 20px;border-radius:999px;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+.btn.primary{background:var(--pencil);border-color:var(--pencil);color:#17242A}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn[hidden]{display:none}
+@media (max-width:820px){nav a.pill{margin-left:0}}
+@media (max-width:820px){.hero-grid,.panel{grid-template-columns:1fr}section{padding:48px 0}body{font-size:17px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><nav aria-label="Main menu"><a href="#home" id="m-home">Guide</a><a href="#principles">Ethical rules</a><a href="#routes">Ways AI can help</a><a href="#ages">By age</a><a href="#agreement" class="hl">Family agreement</a><a href="#evidence">Research</a><a href="#media" id="m-media" class="pill">Videos</a></nav></div></div>
+<div id="view-home">
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <h1>AI should help your child <u>think</u>, not think for them.</h1>
+        <p>Your child will study, work and live alongside AI. You don’t need to be a technologist to guide them. You need a few clear rules, a handful of good uses, and the habit of asking one question: <em>who is doing the thinking here?</em></p>
+        <p>This guide gives you the reasoning behind each rule, so you can adapt it to your own family instead of just following it.</p>
+      </div>
+      <div class="tool" id="tool">
+        <h2>Try the traffic-light check</h2>
+        <p class="sub">Pick a task your child might use AI for.</p>
+        <div class="tasks" id="tasks"></div>
+        <div class="verdict" id="verdict" aria-live="polite"><strong>Choose a task above.</strong>You’ll see whether it’s a green, amber or red use, and why.</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="principles">
+  <div class="wrap">
+    <h2>Six ethical rules, and the reasons behind them</h2>
+    <p class="lede">Open each one. A rule you understand is a rule you can apply to tools that don’t exist yet.</p>
+    <details open><summary>1. The child does the thinking</summary><div class="body">
+      <p>Learning happens through effortful retrieval and problem-solving, which researchers call “desirable difficulty.” If AI removes the effort, it removes the learning, even when the finished homework looks perfect. Use AI to explain, quiz, and give hints. Avoid using it to produce the answer.</p>
+      <p><strong>Test:</strong> could your child explain the work aloud, without the screen, tomorrow?</p></div></details>
+    <details><summary>2. Be honest about where AI helped</summary><div class="body">
+      <p>Schools set their own rules, and many treat undisclosed AI-written work as academic misconduct. Beyond the rules, honesty about tools is a habit worth building: a child who says “I used AI to quiz myself” learns that disclosure is normal, not shameful. Check the school’s policy and, when unsure, ask the teacher before the assignment is due.</p></div></details>
+    <details><summary>3. Protect private information</summary><div class="body">
+      <p>Chatbot conversations may be stored and, depending on the service and settings, used to improve products. Children shouldn’t type full names, school names, addresses, photos of faces, or report cards. In Canada, privacy law (PIPEDA and provincial laws) and children’s data protections elsewhere (such as COPPA in the US) exist, but they don’t replace caution at the keyboard. Review each tool’s privacy settings with your child, and check its minimum age: many require 13+, and some require 18+ with an adult account holder.</p></div></details>
+    <details><summary>4. Check the answer</summary><div class="body">
+      <p>AI language models predict plausible text. They can produce confident errors, called “hallucinations,” including invented quotes and references. Teach a two-source habit: anything that matters (facts, dates, health, safety) gets checked against a textbook, library resource, or reputable site. This turns AI’s weakness into a lesson in critical thinking.</p></div></details>
+    <details><summary>5. Notice bias and missing voices</summary><div class="body">
+      <p>Models learn from human writing, so they can reflect stereotypes and over-represent some languages, cultures and viewpoints. Ask your child: “Whose perspective might be missing from this answer?” It’s a media-literacy question that works for textbooks and search results too.</p></div></details>
+    <details><summary>6. Keep people in the loop</summary><div class="body">
+      <p>AI can’t replace teachers, friends, or you. Be especially careful with companion-style chatbots that simulate friendship or emotional support; children can form attachments to systems designed to keep them talking. Keep devices in shared spaces for younger children, and make sure they know they can bring you any strange or upsetting AI response without getting in trouble.</p></div></details>
+  </div>
+</section>
+
+<section id="routes" class="alt">
+  <div class="wrap">
+    <h2>Six routes to real benefit</h2>
+    <p class="lede">Each route keeps the child active. Select one to see how it works, a prompt to try, and what to watch.</p>
+    <div class="tabs" role="tablist" id="tabs" aria-label="Ways AI can help"></div>
+    <div class="panel" id="panel" role="tabpanel" tabindex="0"></div>
+  </div>
+</section>
+
+<section id="ages">
+  <div class="wrap">
+    <h2>What fits at each age</h2>
+    <p class="lede">These are starting points, not rules. Your child’s maturity and your school’s policy matter more than a birthday.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Age</th><th>Best approach</th><th>Good uses</th><th>Avoid</th></tr></thead>
+      <tbody>
+        <tr><td><strong>5–8</strong></td><td>Parent-led. AI is something you do <em>with</em> them.</td><td>Co-creating a story, asking “why” questions together, practising a new word.</td><td>Solo chatbot use, voice assistants left unsupervised.</td></tr>
+        <tr><td><strong>9–12</strong></td><td>Supervised, in shared spaces, with kid-appropriate tools where available.</td><td>Explaining a hard idea three ways, making practice quizzes, brainstorming project topics.</td><td>Getting answers to homework, sharing personal details, companion bots.</td></tr>
+        <tr><td><strong>13–17</strong></td><td>Increasing independence, with agreed rules and regular check-ins.</td><td>Socratic tutoring, feedback on drafts, study plans, language practice, coding help with explanations.</td><td>Ghost-writing assignments, treating output as fact, emotional reliance on chatbots.</td></tr>
+      </tbody></table></div>
+  </div>
+</section>
+
+<section id="agreement" class="alt">
+  <div class="wrap">
+    <h2>Build your family AI agreement</h2>
+    <p class="lede">Rules that children help write are rules they’re more likely to keep. Read each line together and tick the ones you agree on.</p>
+    <ul class="checks" id="checks"></ul>
+    <p id="count" aria-live="polite"></p>
+    <div class="actions"><button id="pdf" class="btn primary" type="button" disabled>Download as PDF</button><button id="reset" class="btn" type="button">Reset all</button></div>
+    <p class="conf" id="note" aria-live="polite"></p>
+    <p class="conf">Revisit this agreement every term. Tools and school policies change quickly.</p>
+  </div>
+</section>
+
+<section id="evidence">
+  <div class="wrap">
+    <h2>What the research says, and how sure we are</h2>
+    <p class="lede">Each point below links to the published study it comes from, so you can read the source yourself.</p>
+    <div class="ev">
+      <div><b>Unrestricted AI can hurt learning</b>In a randomized field experiment at a Turkish high school (fall 2023), nearly 1,000 maths students got access to a GPT-4 chatbot. Students with a plain chatbot did better on practice problems, but once access was removed their grades were about 17% lower than those of students who never had it. A version designed to protect learning largely removed that harm. The study covers one subject at one school.<span class="src">Source: Bastani et al. (2025), <a href="https://doi.org/10.1073/pnas.2422633122" target="_blank" rel="noopener">“Generative AI without guardrails can harm learning: Evidence from high school mathematics,”</a> <em>PNAS</em> 122(26).</span></div>
+      <div><b>One-to-one tutoring works</b>Benjamin Bloom reported in 1984 that tutored students scored about two standard deviations above classroom-taught peers (the “2 sigma” effect). A later review of experiments by Kurt VanLehn put human tutoring lower, at about 0.79 standard deviations, and found step-by-step computer tutors nearly as effective. Those computer tutors predate today’s chatbots, so this doesn’t show that a chatbot tutors as well.<span class="src">Sources: <a href="https://journals.sagepub.com/doi/10.3102/0013189X013006004" target="_blank" rel="noopener">Bloom (1984)</a>, <em>Educational Researcher</em> 13(6); <a href="https://doi.org/10.1080/00461520.2011.611369" target="_blank" rel="noopener">VanLehn (2011)</a>, <em>Educational Psychologist</em> 46(4).</span></div>
+      <div><b>Trying first helps retention</b>In a classic experiment, students who took a recall test on a passage remembered more on delayed tests (two days and a week later) than students who studied it again, even though restudying left them feeling more confident. Separate experiments found that attempting an answer before seeing it improved learning even when the attempt was wrong. Both support the “you try first” rule. These were laboratory studies, not studies of AI tools.<span class="src">Sources: <a href="https://pubmed.ncbi.nlm.nih.gov/16507066/" target="_blank" rel="noopener">Roediger &amp; Karpicke (2006)</a>, <em>Psychological Science</em> 17(3); <a href="https://pubmed.ncbi.nlm.nih.gov/19586265/" target="_blank" rel="noopener">Kornell, Hays &amp; Bjork (2009)</a>, <em>Journal of Experimental Psychology: Learning, Memory, and Cognition</em> 35(4).</span></div>
+    </div>
+  </div>
+</section>
+</main>
+</div>
+
+<main id="view-media" hidden>
+  <div class="mhead"><div class="wrap">
+    <h1>Videos</h1>
+    <p>Short, practical study tips to watch with your child.</p>
+    <p><a href="#home" style="color:var(--pencil)">Back to the guide</a></p>
+  </div></div>
+  <section>
+    <div class="wrap">
+      <h2>Videos</h2>
+      <p class="lede">Three quick study tips to watch together.</p>
+      <div class="grid3">
+        <article class="slot"><div class="vid"><video controls playsinline preload="metadata" aria-label="Study tip video: use AI as your quiz partner"><source src="study-tip-ai-quiz.mp4" type="video/mp4">Your browser can’t play this video.</video></div><div class="txt"><h3>Study tip: use AI as your quiz partner</h3><p>A 13-second tip: paste in your notes, ask the AI to quiz you, answer from memory, then review what you missed.</p></div></article>
+        <article class="slot"><div class="vid"><video controls playsinline preload="metadata" aria-label="Study tip video: ask AI for hints, not answers"><source src="ai-hints-not-answers.mp4" type="video/mp4">Your browser can’t play this video.</video></div><div class="txt"><h3>Study tip: ask AI for hints, not answers</h3><p>A 9-second tip: try the problem yourself, ask the AI for a hint if you’re stuck, then have it check your work.</p></div></article>
+        <article class="slot"><div class="vid"><video controls playsinline preload="metadata" aria-label="Study tip video: don’t cram, spread your study over several days"><source src="dont-cram-spread-your-study.mp4" type="video/mp4">Your browser can’t play this video.</video></div><div class="txt"><h3>Study tip: don’t cram, spread it out</h3><p>A 9-second tip: study in short sessions spread over several days, and review just before you forget.</p></div></article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>This guide offers general information, not legal, medical or professional advice. Check your child’s school policy and each AI tool’s current terms and privacy settings, since both change often.</p>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+const tasks=[
+ ["Asking AI to explain a maths idea my child doesn’t understand","go","Green: great use","Explanations in different styles are one of AI’s strengths. Ask for a simple version, an example, and a quick check question, then have your child explain it back in their own words."],
+ ["Having AI quiz my child before a test","go","Green: great use","Retrieval practice, answering questions from memory, is one of the best-supported study methods. Ask for questions only, with answers revealed after your child has tried."],
+ ["Asking AI to give feedback on an essay my child already wrote","care","Amber: use with rules","Ask for questions and suggestions, not a rewrite. Your child decides what to change and makes the edits. Check what the school allows."],
+ ["Asking AI for the answer to a homework problem","care","Amber: ask for hints only","A final answer skips the learning. Instead ask: “Don’t solve it. Give me one hint.” Repeat only after trying again."],
+ ["Asking AI about a health, safety or legal question","care","Amber: verify first","AI can sound certain and be wrong. Treat it as a starting point for questions, then confirm with a doctor, teacher, or an official source."],
+ ["Having AI write the essay or lab report","stop","Red: not this","The thinking is the assignment, and submitting AI-written work as your own usually breaks school rules. Switch to brainstorming an outline, then have your child draft it."],
+ ["Typing in my child’s full name, school, photos or report card","stop","Red: protect privacy","Don’t share identifying details with a chatbot. Describe the situation in general terms instead, such as “a Grade 6 student who struggles with fractions.”"]
+];
+const tw=document.getElementById("tasks"),vd=document.getElementById("verdict");
+tasks.forEach((t,i)=>{const b=document.createElement("button");b.textContent=t[0];b.setAttribute("aria-pressed","false");
+ b.onclick=()=>{[...tw.children].forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");
+  vd.className="verdict "+t[1];vd.innerHTML="<strong>"+t[2]+"</strong>"+t[3];};
+ tw.appendChild(b);});
+
+const routes=[
+ ["AI tutor","Ask the AI to teach by questioning, not telling. A good tutor prompt makes your child answer first and only reveals a hint when they’re stuck. This mirrors the design that avoided harm in the research above.","“Act as my tutor for fractions. Ask me one question at a time. Don’t give answers. If I’m wrong, give a hint.”","Tutor mode can drift into giving answers. If it does, remind it of the rule."],
+ ["Practice maker","Generate unlimited practice questions, flashcards and mock quizzes at the right level. Quizzing from memory beats rereading notes.","“Make 8 questions on photosynthesis for Grade 7. Show the answers only after I reply.”","Check that questions match your curriculum, and verify any answers you’re unsure of."],
+ ["Explainer","When a textbook explanation doesn’t click, ask for another: an analogy, a story, a diagram described in words, or a simpler step-by-step.","“Explain gravity three ways: for a 9-year-old, with an analogy, and with a real-life example.”","Analogies can mislead. Ask “where does this analogy break down?”"],
+ ["Language and reading buddy","Practise conversation in a new language, get vocabulary in context, or talk through a book’s themes. Useful for newcomer families and for reading at different levels.","“Chat with me in simple French about my weekend. Correct my mistakes gently at the end.”","Translation can hide errors. Have a fluent speaker or teacher spot-check important work."],
+ ["Creative partner","Brainstorm story ideas, name characters, or ask “what happens next?” Your child writes the story; AI offers sparks, never the text.","“Give me five unusual settings for a mystery story. Don’t write the story.”","Keep your child’s voice. If the writing starts sounding like the AI, step back."],
+ ["Learning-support aid","Children with dyslexia, ADHD, or other learning differences may benefit from breaking tasks into steps, simplifying texts, or turning notes into checklists. This supports access, not shortcuts.","“Break this project into five small steps with a time estimate for each.”","Discuss tools with the school or specialists. Evidence here is early and varies by child."]
+];
+const tabs=document.getElementById("tabs"),panel=document.getElementById("panel");
+function show(i){[...tabs.children].forEach((b,j)=>b.setAttribute("aria-selected",j===i));
+ const r=routes[i];panel.innerHTML="<div><h3>"+r[0]+"</h3><p>"+r[1]+"</p></div><div><p><strong>Try this prompt</strong></p><p class='prompt'>"+r[2]+"</p><p class='watch'><strong>Watch for:</strong> "+r[3]+"</p></div>";}
+routes.forEach((r,i)=>{const b=document.createElement("button");b.textContent=r[0];b.setAttribute("role","tab");b.onclick=()=>show(i);tabs.appendChild(b);});
+show(0);
+
+const rules=["We tell each other (and teachers, when asked) when AI helped with a task.","I try the problem first, then use AI for hints or explanations.","We never share full names, school names, addresses or photos with an AI tool.","Anything important gets checked with a second source.","AI doesn’t write work I’m going to hand in as my own.","If an AI says something strange, scary or unkind, I tell a parent and I won’t get in trouble.","AI chats happen in shared spaces, at least until we agree otherwise.","We review these rules together every term."];
+const ul=document.getElementById("checks"),ct=document.getElementById("count");
+function upd(){const n=ul.querySelectorAll("input:checked").length;ct.textContent=n+" of "+rules.length+" agreed"+(n===rules.length?". Your family agreement is ready.":"");syncPdf();}
+rules.forEach((t,i)=>{const li=document.createElement("li");li.innerHTML="<label><input type='checkbox'><span></span></label>";li.querySelector("span").textContent=t;li.querySelector("input").onchange=upd;ul.appendChild(li);});
+upd();
+
+const vh=document.getElementById("view-home"),vm=document.getElementById("view-media"),mm=document.getElementById("m-media");
+function route(){
+ const h=location.hash.slice(1),media=h==="media";
+ vh.hidden=media;vm.hidden=!media;
+ if(media){mm.setAttribute("aria-current","page");window.scrollTo(0,0);}
+ else{mm.removeAttribute("aria-current");
+  const el=h&&h!=="home"?document.getElementById(h):null;
+  if(el)el.scrollIntoView();else window.scrollTo(0,0);}
+}
+addEventListener("hashchange",route);route();
+
+var dlState="pending",dlApi=null;
+function agreed(){return [...ul.querySelectorAll("li")].filter(li=>li.querySelector("input").checked).map(li=>li.querySelector("span").textContent);}
+function syncPdf(){
+ const b=document.getElementById("pdf"),nt=document.getElementById("note"),n=ul.querySelectorAll("input:checked").length;
+ if(dlState==="none"){b.hidden=true;nt.textContent="Saving a PDF isn’t available in this view. Open the page in a browser where you’re signed in to Claude, or use a hosted copy of the site.";return;}
+ b.hidden=false;
+ b.disabled=!(n>0&&(dlState==="ready"||dlState==="native"));
+ if(dlState==="pending")nt.textContent="Preparing the download option…";
+ else nt.textContent=n?"":"Tick at least one rule to enable the PDF.";
+}
+function buildPdf(items){
+ const doc=new window.jspdf.jsPDF({unit:"pt",format:"letter"});
+ const W=doc.internal.pageSize.getWidth(),H=doc.internal.pageSize.getHeight(),m=56;let y=m;
+ doc.setFont("helvetica","bold");doc.setFontSize(24);doc.setTextColor(31,61,54);doc.text("Our Family AI Agreement",m,y);y+=24;
+ doc.setFont("helvetica","normal");doc.setFontSize(11);doc.setTextColor(90,100,100);
+ doc.text("Agreed on "+new Date().toLocaleDateString("en-CA",{year:"numeric",month:"long",day:"numeric"}),m,y);y+=12;
+ doc.setDrawColor(242,185,59);doc.setLineWidth(3);doc.line(m,y,m+90,y);y+=30;
+ doc.setFontSize(13);doc.setTextColor(23,36,42);
+ items.forEach(t=>{
+  const lines=doc.splitTextToSize(t.replace(/’/g,"'"),W-2*m-30),h=lines.length*17+12;
+  if(y+h>H-m){doc.addPage();y=m;}
+  doc.setDrawColor(46,125,79);doc.setLineWidth(1.4);doc.rect(m,y-11,13,13);
+  doc.line(m+3,y-5,m+6,y-1.5);doc.line(m+6,y-1.5,m+11,y-9);
+  doc.text(lines,m+30,y);y+=h;
+ });
+ if(y>H-m-130){doc.addPage();y=m;}
+ y+=34;doc.setDrawColor(23,36,42);doc.setLineWidth(.8);doc.setFontSize(11);doc.setTextColor(90,100,100);
+ doc.line(m,y,m+220,y);doc.line(m+260,y,m+340,y);doc.text("Parent / guardian",m,y+14);doc.text("Date",m+260,y+14);
+ y+=52;doc.line(m,y,m+220,y);doc.line(m+260,y,m+340,y);doc.text("Child",m,y+14);doc.text("Date",m+260,y+14);
+ y+=48;doc.text("Review this agreement together every term.",m,y);
+ return doc;
+}
+document.getElementById("pdf").onclick=async()=>{
+ const items=agreed(),nt=document.getElementById("note");
+ if(!items.length)return;
+ if(!window.jspdf){nt.textContent="The PDF tool didn’t load. Check your connection and reload the page.";return;}
+ try{
+  const doc=buildPdf(items);
+  if(dlState==="ready"){await dlApi.save({filename:"family-ai-agreement.pdf",data:doc.output("blob")});}
+  else{doc.save("family-ai-agreement.pdf");}
+  nt.textContent="Your PDF was saved.";
+ }catch(e){nt.textContent=(e&&e.code==="declined")?"Download cancelled.":"Couldn’t save the PDF. Please try again.";}
+};
+document.getElementById("reset").onclick=()=>{
+ ul.querySelectorAll("input").forEach(i=>{i.checked=false;});upd();
+ document.getElementById("note").textContent="All rules cleared. Start again whenever you’re ready.";
+};
+(async()=>{
+ if(!window.claude||typeof window.claude.use!=="function"){dlState="native";syncPdf();return;}
+ try{dlApi=await window.claude.use("downloads");dlState=dlApi?"ready":"none";}catch(e){dlState="none";}
+ syncPdf();
+})();
+</script>
+</body>
+</html>
